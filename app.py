@@ -107,7 +107,8 @@ class AudioMonitorApp(rumps.App):
             value=volume_percent,
             min_value=0,
             max_value=100,
-            callback=self.set_output_volume
+            callback=self.set_output_volume,
+            dimensions=(160, 20)
         )
         self.menu.add(self.volume_label)
         self.menu.add(self.volume_slider)
