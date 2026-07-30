@@ -11,6 +11,7 @@ A free, low-latency audio monitor for macOS. Hear your microphone through your s
 - **Low latency** - As low as ~1.3ms delay
 - **Menu bar app** - Lives quietly in your menu bar
 - **Live device switching** - Change input/output without restart
+- **Output volume control** - Adjust monitoring volume directly from the menu
 - **Free & open source** - No ads, no subscriptions
 
 ## Why?
@@ -49,7 +50,7 @@ python3 app.py
 2. Select your input device (microphone)
 3. Select your output device (speakers/headphones)
 4. Click "Start Monitoring"
-5. Adjust latency if needed (lower = less delay, but may cause glitches)
+5. Adjust the output volume and latency if needed (lower latency means less delay, but may cause glitches)
 
 ## Requirements
 

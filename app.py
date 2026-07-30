@@ -42,6 +42,9 @@ class AudioMonitorApp(rumps.App):
         self.output_device = None
         self.blocksize = 64
         self.samplerate = 48000
+        self.output_volume = 1.0
+        self.volume_label = None
+        self.volume_slider = None
 
         # Get default devices
         self.input_device = sd.default.device[0]
@@ -94,6 +97,23 @@ class AudioMonitorApp(rumps.App):
 
         self.menu.add(rumps.separator)
 
+        # Output volume
+        volume_percent = round(self.output_volume * 100)
+        self.volume_label = rumps.MenuItem(
+            f"Output Volume: {volume_percent}%",
+            callback=None
+        )
+        self.volume_slider = rumps.SliderMenuItem(
+            value=volume_percent,
+            min_value=0,
+            max_value=100,
+            callback=self.set_output_volume
+        )
+        self.menu.add(self.volume_label)
+        self.menu.add(self.volume_slider)
+
+        self.menu.add(rumps.separator)
+
         # Latency settings
         latency_menu = rumps.MenuItem("Latency")
         latencies = [
@@ -143,7 +163,8 @@ class AudioMonitorApp(rumps.App):
         """Direct passthrough callback."""
         if status:
             print(status)
-        outdata[:] = indata
+        np.multiply(indata, self.output_volume, out=outdata)
+        np.clip(outdata, -1.0, 1.0, out=outdata)
 
     def start_stream(self):
         """Start the audio stream."""
@@ -200,6 +221,13 @@ class AudioMonitorApp(rumps.App):
         self.build_menu()
         if was_running:
             self.start_stream()
+
+    def set_output_volume(self, sender):
+        """Set output volume without restarting the audio stream."""
+        volume_percent = round(sender.value)
+        self.output_volume = volume_percent / 100
+        sender.value = volume_percent
+        self.volume_label.title = f"Output Volume: {volume_percent}%"
 
     def set_latency(self, blocksize):
         """Set latency (blocksize)."""
